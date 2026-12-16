@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Apprenez les bases de HTML et CSS avec des exemples de code et un quiz.">
+  <title>Interface – Apprendre HTML et CSS</title>
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+
+  
+  <link rel="stylesheet" href="interface.css">
+</head>
+<body>
+
+  
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="interface.html">Atelier HTML &amp; CSS</a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav-list">
+          
+          <li><a href="interface.html" aria-current="page">Interface</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="signup.html">Sign Up</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    
+    <section class="hero">
+      <div class="container">
+        <h1>Apprenez à construire une page web</h1>
+        <p class="lead">
+          HTML décrit le contenu d'une page. CSS décide de son apparence.
+          Voici les bases, avec des exemples à lire, puis un quiz pour vérifier ce que vous avez retenu.
+        </p>
+        <p class="hero__links">
+          <a class="btn" href="#html">Commencer par le HTML</a>
+          <a class="btn btn--ghost" href="#quiz">Aller directement au quiz</a>
+        </p>
+        <div class="workbench">
+          <div class="window">
+            <div class="window__bar">index.html</div>
+<pre><code><span class="tok-tag">&lt;article</span> <span class="tok-attr">class</span>=<span class="tok-str">"carte"</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;h2&gt;</span>Bonjour !<span class="tok-tag">&lt;h2&gt;</span>
+  <span class="tok-tag">&lt;p&gt;</span>Ma première page.<span class="tok-tag">&lt;p&gt;</span>
+<span class="tok-tag">&lt;article&gt;</span></code></pre>
+          </div>
+
+          <span class="workbench__op" aria-hidden="true">+</span>
+
+          <div class="window">
+            <div class="window__bar">style.css</div>
+<pre><code><span class="tok-sel">.carte</span> {
+  <span class="tok-prop">padding</span>: <span class="tok-val">1rem</span>;
+  <span class="tok-prop">background</span>: <span class="tok-val">#ffe066</span>;
+  <span class="tok-prop">border-radius</span>: <span class="tok-val">12px</span>;
+}</code></pre>
+          </div>
+
+          <span class="workbench__op" aria-hidden="true">=</span>
+
+          
+          <div class="window window--result" aria-hidden="true">
+            <div class="window__bar">Dans le navigateur</div>
+            <div>
+              <article class="carte">
+                <h2>Bonjour !</h2>
+                <p>Ma première page.</p>
+              </article>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section" id="html">
+      <div class="container">
+        <h2>HTML : la structure de la page</h2>
+        <p class="prose">
+          HTML (HyperText Markup Language) n'est pas un langage de programmation : c'est un langage de
+          description. Vous entourez chaque morceau de contenu avec des <strong>balises</strong> qui
+          disent au navigateur ce que c'est : un titre, un paragraphe, un lien, une image…
+        </p>
+
+        <h3>Anatomie d'un élément</h3>
+        <div class="example example--legend">
+          <div class="window">
+            <div class="window__bar">exemple.html</div>
+<pre><code><span class="tok-tag">&lt;a</span> <span class="tok-attr">href</span>=<span class="tok-str">"contact.html"</span><span class="tok-tag">&gt;</span>Nous écrire<span class="tok-tag">&lt;a&gt;</span></code></pre>
+          </div>
+          <ul class="legend">
+            <li><code>&lt;a&gt;</code> est la balise ouvrante : elle indique le type d'élément (ici, un lien).</li>
+            <li><code>href="contact.html"</code> est un attribut : il précise une information, ici la destination du lien.</li>
+            <li><code>Nous écrire</code> est le contenu : le texte que le visiteur voit et sur lequel il clique.</li>
+            <li><code>&lt;a&gt;</code> est la balise fermante : elle termine l'élément.</li>
+          </ul>
+        </div>
+        <h3>Le squelette d'une page</h3>
+        <div class="example">
+          <div class="window">
+            <div class="window__bar">index.html</div>
+<pre><code><span class="tok-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tok-tag">&lt;html</span> <span class="tok-attr">lang</span>=<span class="tok-str">"fr"</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;head&gt;</span>
+    <span class="tok-tag">&lt;meta</span> <span class="tok-attr">charset</span>=<span class="tok-str">"UTF-8"</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;title&gt;</span>Ma page<span class="tok-tag">&lt;title&gt;</span>
+  <span class="tok-tag">&lt;head&gt;</span>
+  <span class="tok-tag">&lt;body&gt;</span>
+    <span class="tok-tag">&lt;h1&gt;</span>Mon titre<span class="tok-tag">&lt;h1&gt;</span>
+    <span class="tok-tag">&lt;p&gt;</span>Un paragraphe.<span class="tok-tag">&lt;p&gt;</span>
+  <span class="tok-tag">&lt;body&gt;</span>
+<span class="tok-tag">&lt;html&gt;</span></code></pre>
+          </div>
+          <ul class="legend">
+            <li><code>&lt;!DOCTYPE html&gt;</code> indique au navigateur qu'il s'agit d'une page HTML moderne.</li>
+            <li><code>&lt;head&gt;</code> contient les informations invisibles : le titre de l'onglet, l'encodage, les feuilles de style.</li>
+            <li><code>&lt;body&gt;</code> contient tout ce qui s'affiche dans la page.</li>
+            <li><code>lang="fr"</code> déclare la langue du contenu, ce qui aide les lecteurs d'écran et les moteurs de recherche.</li>
+          </ul>
+        </div>
+
+        <h3>Les balises à connaître</h3>
+        <dl class="tag-list">
+          <div>
+            <dt>&lt;h1&gt; à &lt;h6&gt;</dt>
+            <dd>Titres, du plus important (<code>h1</code>) au moins important (<code>h6</code>).</dd>
+          </div>
+          <div>
+            <dt>&lt;p&gt;</dt>
+            <dd>Un paragraphe de texte.</dd>
+          </div>
+          <div>
+            <dt>&lt;a href="…"&gt;</dt>
+            <dd>Un lien vers une autre page ou un autre site.</dd>
+          </div>
+          <div>
+            <dt>&lt;img src="…" alt="…"&gt;</dt>
+            <dd>Une image. L'attribut <code>alt</code> décrit l'image pour ceux qui ne la voient pas.</dd>
+          </div>
+          <div>
+            <dt>&lt;ul&gt; et &lt;li&gt;</dt>
+            <dd>Une liste à puces, et chacun de ses éléments.</dd>
+          </div>
+          <div>
+            <dt>&lt;form&gt; et &lt;input&gt;</dt>
+            <dd>Un formulaire et ses champs. Vous en verrez dans les pages Login et Sign Up.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    
+    <section class="section section--tint" id="css">
+      <div class="container">
+        <h2>CSS : le style de la page</h2>
+        <p class="prose">
+          CSS (Cascading Style Sheets) décrit l'apparence : couleurs, tailles, espaces, disposition.
+          Une règle CSS se compose d'un <strong>sélecteur</strong> (quoi styler) et de
+          <strong>déclarations</strong> (comment le styler), écrites entre accolades.
+        </p>
+
+        <h3>Une première règle</h3>
+        <div class="example">
+          <div class="window">
+            <div class="window__bar">style.css</div>
+<pre><code><span class="tok-com">* sélecteur *</span>
+<span class="tok-sel">.bouton</span> {
+  <span class="tok-prop">padding</span>: <span class="tok-val">0.6rem 1.2rem</span>;
+  <span class="tok-prop">color</span>: <span class="tok-val">white</span>;
+  <span class="tok-prop">background</span>: <span class="tok-val">#2441e0</span>;
+  <span class="tok-prop">border</span>: <span class="tok-val">none</span>;
+  <span class="tok-prop">border-radius</span>: <span class="tok-val">8px</span>;
+}</code></pre>
+          </div>
+          
+          <div class="window window--result" inert>
+            <div class="window__bar">Résultat</div>
+            <div>
+              <button class="bouton" type="button">Cliquez ici</button>
+            </div>
+          </div>
+        </div>
+        <h3>Les trois sélecteurs de base</h3>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">Les trois sélecteurs CSS de base</caption>
+            <thead>
+              <tr><th scope="col">Type</th><th scope="col">Exemple</th><th scope="col">Cible</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Élément</th>
+                <td><code>p</code></td>
+                <td>Tous les paragraphes de la page.</td>
+              </tr>
+              <tr>
+                <th scope="row">Classe</th>
+                <td><code>.alerte</code></td>
+                <td>Tous les éléments qui portent <code>class="alerte"</code>. Une classe se réutilise autant que nécessaire.</td>
+              </tr>
+              <tr>
+                <th scope="row">Identifiant</th>
+                <td><code>#entete</code></td>
+                <td>L'unique élément qui porte <code>id="entete"</code>. Un identifiant ne s'emploie qu'une fois par page.</td>
+              </tr>
+            </tbody>
+          </table>
+        <div>
+
+        <h3>Le modèle de boîte</h3>
+        <p class="prose">
+          Chaque élément HTML est une boîte composée de quatre couches. Comprendre ces couches
+          explique la plupart des questions d'espacement.
+        </p>
+        <div class="example">
+          <div class="bm bm--margin">
+            <span class="bm__label">margin : espace à l'extérieur</span>
+            </div>
+              <span class="bm__label">border : la bordure</span>
+              <div class="bm bm--padding">
+                <span class="bm__label">padding : espace à l'intérieur</span>
+                <div>contenu</div>
+              </div>
+            </div>
+          </div>
+        <div>
+
+        <h3>Aligner des éléments avec Flexbox</h3>
+        <div class="example">
+          <div class="window">
+            <div class="window__bar">style.css</div>
+<pre><code><span class="tok-sel">.rangee</span> {
+  <span class="tok-prop">display</span>: <span class="tok-val">flex</span>;
+  <span class="tok-prop">gap</span>: <span class="tok-val">0.5rem</span>;
+  <span class="tok-prop">justify-content</span>: <span class="tok-val">space-between</span>;
+}</code></pre>
+          </div>
+          <div class="window window--result" aria-hidden="true">
+            <div class="window__bar">Résultat</div>
+            </div>
+              <div class="rangee">
+                <span>A</span><span>B</span><span>C</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="prose">
+          <code>display: flex</code> place les enfants d'un conteneur côte à côte.
+          <code>gap</code> règle l'espace entre eux, et <code>justify-content</code> répartit l'espace restant.
+        </p>
+
+        <h3>Relier le CSS au HTML</h3>
+        <p class="prose">
+          Dans l'en-tête de chaque page, une balise <code>&lt;link&gt;</code> indique quelle feuille de
+          style utiliser. C'est ce que font les trois pages de ce site, chacune avec son propre fichier.
+        </p>
+        <div class="window window--wide">
+          <div class="window__bar">index.html</div>
+<pre><code><span class="tok-tag">&lt;head&gt;</span>
+  <span class="tok-tag">&lt;link</span> <span class="tok-attr">rel</span>=<span class="tok-str">"stylesheet"</span> <span class="tok-attr">href</span>=<span class="tok-str">"style.css"</span><span class="tok-tag">&gt;</span>
+<span class="tok-tag">&lt;head&gt;</span></code></pre>
+        </div>
+
+        <h3>Adapter la page aux petits écrans</h3>
+        <p class="prose">
+          Une <em>media query</em> applique des règles seulement si la condition est vraie. Ici, la
+          règle ne s'active que lorsque l'écran fait 600 pixels de large ou moins.
+        </p>
+        <div class="window window--wide">
+          <div class="window__bar">style.css</div>
+<pre><code><span class="tok-com">* Sur écran étroit, passer de deux colonnes à une seule *</span>
+<span class="tok-at">@media</span> (max-width: 600px) {
+  <span class="tok-sel">.colonnes</span> {
+    <span class="tok-prop">grid-template-columns</span>: <span class="tok-val">1fr</span>;
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section" id="quiz">
+      <div class="container quiz">
+        <h2>Quiz : vérifiez vos connaissances</h2>
+        <p class="prose">
+          Cinq questions, une seule bonne réponse par question. La correction s'affiche dès que vous
+          choisissez, et vous pouvez changer d'avis.
+        </p>
+
+        <form class="quiz-form">
+
+          
+          <fieldset class="question">
+            <legend>Question 1. Quelle balise crée le titre principal d'une page ?</legend>
+            <input type="radio" name="q1" id="q1a" class="is-wrong"><label for="q1a"><code>&lt;title&gt;</code></label>
+            <input type="radio" name="q1" id="q1b" class="is-right"><label for="q1b"><code>&lt;h1&gt;</code></label>
+            <input type="radio" name="q1" id="q1c" class="is-wrong"><label for="q1c"><code>&lt;p&gt;</code></label>
+            <p class="feedback feedback--ok">Exact. <code>&lt;h1&gt;</code> est le titre principal ; <code>&lt;h2&gt;</code> à <code>&lt;h6&gt;</code> servent aux sous-titres.</p>
+            <p class="feedback feedback--ko">Pas tout à fait. La bonne réponse est <code>&lt;h1&gt;</code>. <code>&lt;title&gt;</code> n'apparaît que dans l'onglet du navigateur, et <code>&lt;p&gt;</code> sert aux paragraphes.</p>
+          </fieldset>
+
+          
+          <fieldset class="question">
+            <legend>Question 2. Quel attribut indique la destination d'un lien <code>&lt;a&gt;</code> ?</legend>
+            <input type="radio" name="q2" id="q2a" class="is-wrong"><label for="q2a"><code>src</code></label>
+            <input type="radio" name="q2" id="q2b" class="is-wrong"><label for="q2b"><code>link</code></label>
+            <input type="radio" name="q2" id="q2c" class="is-right"><label for="q2c"><code>href</code></label>
+            <p class="feedback feedback--ok">Exact. <code>href</code> contient l'adresse de la page ou du site visé.</p>
+            <p class="feedback feedback--ko">Pas tout à fait. La bonne réponse est <code>href</code>. <code>src</code> sert pour les images, et <code>link</code> n'est pas un attribut.</p>
+          </fieldset>
+
+          
+          <fieldset class="question">
+            <legend>Question 3. Quel sélecteur CSS cible les éléments qui portent <code>class="alerte"</code> ?</legend>
+            <input type="radio" name="q3" id="q3a" class="is-wrong"><label for="q3a"><code>#alerte</code></label>
+            <input type="radio" name="q3" id="q3b" class="is-right"><label for="q3b"><code>.alerte</code></label>
+            <input type="radio" name="q3" id="q3c" class="is-wrong"><label for="q3c"><code>alerte</code></label>
+            <p class="feedback feedback--ok">Exact. Le point devant le nom désigne une classe.</p>
+            <p class="feedback feedback--ko">Pas tout à fait. La bonne réponse est <code>.alerte</code>. Le dièse cible un identifiant, et sans symbole, <code>alerte</code> désignerait une balise du même nom.</p>
+          </fieldset>
+
+          
+          <fieldset class="question">
+            <legend>Question 4. Quelle propriété CSS change la couleur du texte ?</legend>
+            <input type="radio" name="q4" id="q4a" class="is-wrong"><label for="q4a"><code>font-color</code></label>
+            <input type="radio" name="q4" id="q4b" class="is-wrong"><label for="q4b"><code>background-color</code></label>
+            <input type="radio" name="q4" id="q4c" class="is-right"><label for="q4c"><code>color</code></label>
+            <p class="feedback feedback--ok">Exact. <code>color</code> règle la couleur du texte.</p>
+            <p class="feedback feedback--ko">Pas tout à fait. La bonne réponse est <code>color</code>. <code>background-color</code> change le fond, et <code>font-color</code> n'existe pas.</p>
+          </fieldset>
+
+          
+          <fieldset class="question">
+            <legend>Question 5. Quelle propriété ajoute de l'espace à l'intérieur d'un élément, entre son contenu et sa bordure ?</legend>
+            <input type="radio" name="q5" id="q5a" class="is-right"><label for="q5a"><code>padding</code></label>
+            <input type="radio" name="q5" id="q5b" class="is-wrong"><label for="q5b"><code>margin</code></label>
+            <input type="radio" name="q5" id="q5c" class="is-wrong"><label for="q5c"><code>gap</code></label>
+            <p class="feedback feedback--ok">Exact. <code>padding</code> est l'espace intérieur ; <code>margin</code> est l'espace extérieur.</p>
+            <p class="feedback feedback--ko">Pas tout à fait. La bonne réponse est <code>padding</code>. <code>margin</code> crée de l'espace à l'extérieur, et <code>gap</code> sépare les enfants d'un conteneur flex ou grid.</p>
+          </fieldset>
+
+          
+          <p class="score">
+            Score :
+            <strong class="score__value">
+              <span class="tick tick--1"></span>
+              <span class="tick tick--2"></span>
+              <span class="tick tick--3"></span>
+              <span class="tick tick--4"></span>
+              <span class="tick tick--5"></span>
+            </strong>
+          </p>
+
+          <p>
+            <button class="btn btn--ghost" type="reset">Recommencer le quiz</button>
+          </p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>Site statique en HTML et CSS uniquement.</p>
+      <ul class="footer-links">
+        <li><a href="interface.html">Interface</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Sign Up</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>
